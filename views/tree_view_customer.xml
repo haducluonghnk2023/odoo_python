@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_customer_tree" model="ir.ui.view">
+        <field name="name">hotel.customer.tree</field>
+        <field name="model">hotel.customer</field>
+        <field name="arch" type="xml">
+            <tree default_order="name">
+                <field name="name"/>
+                <field name="identity_card"/>
+                <field name="phone"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

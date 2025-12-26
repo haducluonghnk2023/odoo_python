@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="hotel_root_menu" name="Quản lý Khách sạn"/>
+
+    <menuitem id="hotel_reception_menu" name="Lễ tân" parent="hotel_root_menu"/>
+    <menuitem id="menu_booking" name="Đặt phòng" parent="hotel_reception_menu" action="action_booking"/>
+    <menuitem id="menu_customer" name="Khách hàng" parent="hotel_reception_menu" action="action_customer"/>
+
+    <menuitem id="hotel_room_menu" name="Quản lý Phòng" parent="hotel_root_menu"/>
+    <menuitem id="menu_room" name="Danh sách Phòng" parent="hotel_room_menu" action="action_room"/>
+
+    <menuitem id="hotel_config_menu" name="Cấu hình" parent="hotel_root_menu"/>
+    <menuitem id="menu_room_type" name="Loại phòng" parent="hotel_config_menu" action="action_room_type"/>
+    <menuitem id="menu_service" name="Dịch vụ" parent="hotel_config_menu" action="action_service"/>
+
+
+</odoo>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="booking_recep_rule" model="ir.rule">
+            <field name="name">Receptionist booking rule</field>
+            <field name="model_id" ref="model_hotel_booking"/>
+            <field name="groups" eval="[(4, ref('hotel_manager.group_hotel_receptionist'))]"/>
+            <field name="domain_force">[('state','!=','done')]</field>
+        </record>
+    </data>
+</odoo>

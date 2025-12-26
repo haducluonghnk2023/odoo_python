@@ -1,0 +1,22 @@
+{
+    "name":"Hotel management",
+    "version":"1.1",
+    "summary":"Quan ly khach san",
+    "author":"Duc Luong",
+    "category":"unknown",
+    "license":"LGPL-3",
+    "application":True,
+    "installable":True,
+    "depends":["base"],
+    "data": [
+        "security/groups.xml",
+        "security/ir.model.access.csv",
+        "security/record_rules.xml",
+        "views/hotel_room_views.xml",
+        "views/hotel_room_type_views.xml",
+        "views/hotel_service_views.xml",
+        "views/hotel_customer_views.xml",
+        "views/hotel_booking_views.xml",
+        "views/menu.xml",
+    ],
+}

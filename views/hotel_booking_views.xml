@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tree -->
+    <record id="view_booking_tree" model="ir.ui.view">
+        <field name="name">hotel.booking.tree</field>
+        <field name="model">hotel.booking</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="state=='draft'"
+                  decoration-success="state=='confirmed'"
+                  decoration-muted="state=='done'">
+                <field name="code"/>
+                <field name="customer_id"/>
+                <field name="room_id"/>
+                <field name="check_in"/>
+                <field name="check_out"/>
+                <field name="total_amount"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_booking_form" model="ir.ui.view">
+        <field name="name">hotel.booking.form</field>
+        <field name="model">hotel.booking</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="customer_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="room_id" options="{'no_create': True}"/>
+                            <field name="check_in"/>
+                            <field name="check_out"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="duration" readonly="1"/>
+                        <field name="total_amount" readonly="1"
+                               style="font-size:20px;font-weight:bold;"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Dịch vụ thêm">
+                            <field name="service_ids" widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search -->
+    <record id="view_booking_search" model="ir.ui.view">
+        <field name="name">hotel.booking.search</field>
+        <field name="model">hotel.booking</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="customer_id"/>
+                <field name="room_id"/>
+
+                <filter name="booking_today" string="Booking hôm nay"
+                        domain="[('check_in','=',context_today())]"/>
+
+                <group expand="0" name="group_by" string="Nhóm theo">
+                    <filter name="group_by_room" string="Phòng" context="{'group_by':'room_id'}"/>
+                    <filter name="group_by_state" string="Trạng thái" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_booking" model="ir.actions.act_window">
+        <field name="name">Đặt phòng</field>
+        <field name="res_model">hotel.booking</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>
